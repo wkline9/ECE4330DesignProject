@@ -1506,21 +1506,6 @@ Plecs {
     }
     Connection {
       Type          Wire
-      SrcComponent  "V_dc"
-      SrcTerminal   1
-      Points        [535, 210]
-      Branch {
-        Points        [450, 210]
-        DstComponent  "Vm2"
-        DstTerminal   1
-      }
-      Branch {
-        DstComponent  "R1"
-        DstTerminal   2
-      }
-    }
-    Connection {
-      Type          Wire
       SrcComponent  "R5"
       SrcTerminal   2
       DstComponent  "C1"
@@ -1563,12 +1548,20 @@ Plecs {
     }
     Connection {
       Type          Wire
-      SrcComponent  "R1"
+      SrcComponent  "FETD"
       SrcTerminal   1
-      Points        [535, 90; 585, 90]
+      Points        [585, 90]
       Branch {
-        DstComponent  "FETD"
-        DstTerminal   1
+        Points        [535, 90]
+        Branch {
+          DstComponent  "R1"
+          DstTerminal   1
+        }
+        Branch {
+          Points        [450, 90]
+          DstComponent  "Vm2"
+          DstTerminal   1
+        }
       }
       Branch {
         DstComponent  "R6"
@@ -1770,6 +1763,13 @@ Plecs {
       Points        [855, 390]
       DstComponent  "S1"
       DstTerminal   3
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V_dc"
+      SrcTerminal   1
+      DstComponent  "R1"
+      DstTerminal   2
     }
   }
 }

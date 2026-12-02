@@ -1,5 +1,5 @@
 Plecs {
-  Name          "Draft PWMnew_realpart worst thermal case"
+  Name          "5. PWM worst thermal case"
   Version       "5.0"
   CircuitModel  "ContStateSpace"
   StartTime     "0.0"
@@ -1223,21 +1223,6 @@ Plecs {
     }
     Connection {
       Type          Wire
-      SrcComponent  "V_dc"
-      SrcTerminal   1
-      Points        [165, 205]
-      Branch {
-        Points        [80, 205]
-        DstComponent  "Vm2"
-        DstTerminal   1
-      }
-      Branch {
-        DstComponent  "R1"
-        DstTerminal   2
-      }
-    }
-    Connection {
-      Type          Wire
       SrcComponent  "R5"
       SrcTerminal   2
       DstComponent  "C1"
@@ -1280,12 +1265,20 @@ Plecs {
     }
     Connection {
       Type          Wire
-      SrcComponent  "R1"
+      SrcComponent  "FETD"
       SrcTerminal   1
-      Points        [165, 85; 215, 85]
+      Points        [215, 85]
       Branch {
-        DstComponent  "FETD"
-        DstTerminal   1
+        Points        [165, 85]
+        Branch {
+          DstComponent  "R1"
+          DstTerminal   1
+        }
+        Branch {
+          Points        [80, 85]
+          DstComponent  "Vm2"
+          DstTerminal   1
+        }
       }
       Branch {
         DstComponent  "R6"
@@ -1384,6 +1377,13 @@ Plecs {
         DstComponent  "Vm1"
         DstTerminal   1
       }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V_dc"
+      SrcTerminal   1
+      DstComponent  "R1"
+      DstTerminal   2
     }
   }
 }

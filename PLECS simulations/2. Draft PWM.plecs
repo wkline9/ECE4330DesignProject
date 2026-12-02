@@ -1,5 +1,5 @@
 Plecs {
-  Name          "Proyecto prueba"
+  Name          "2. Draft PWM"
   Version       "5.0"
   CircuitModel  "ContStateSpace"
   StartTime     "0.0"
@@ -733,24 +733,24 @@ Plecs {
       Type          Wire
       SrcComponent  "V_dc"
       SrcTerminal   1
-      Points        [165, 205]
-      Branch {
-        Points        [80, 205]
-        DstComponent  "Vm2"
-        DstTerminal   1
-      }
-      Branch {
-        DstComponent  "R1"
-        DstTerminal   2
-      }
+      DstComponent  "R1"
+      DstTerminal   2
     }
     Connection {
       Type          Wire
       SrcComponent  "R1"
       SrcTerminal   1
-      Points        [165, 130; 260, 130]
-      DstComponent  "FETD"
-      DstTerminal   1
+      Points        [165, 130]
+      Branch {
+        Points        [260, 130]
+        DstComponent  "FETD"
+        DstTerminal   1
+      }
+      Branch {
+        Points        [80, 130]
+        DstComponent  "Vm2"
+        DstTerminal   1
+      }
     }
   }
 }

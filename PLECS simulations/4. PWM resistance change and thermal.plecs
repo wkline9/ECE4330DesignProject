@@ -1,5 +1,5 @@
 Plecs {
-  Name          "Draft PWMnew_realpart"
+  Name          "4. PWM resistance change and thermal"
   Version       "5.0"
   CircuitModel  "ContStateSpace"
   StartTime     "0.0"
@@ -1329,21 +1329,6 @@ Plecs {
     }
     Connection {
       Type          Wire
-      SrcComponent  "V_dc"
-      SrcTerminal   1
-      Points        [165, 205]
-      Branch {
-        Points        [80, 205]
-        DstComponent  "Vm2"
-        DstTerminal   1
-      }
-      Branch {
-        DstComponent  "R1"
-        DstTerminal   2
-      }
-    }
-    Connection {
-      Type          Wire
       SrcComponent  "S1"
       SrcTerminal   1
       DstComponent  "R3"
@@ -1401,12 +1386,20 @@ Plecs {
     }
     Connection {
       Type          Wire
-      SrcComponent  "R1"
+      SrcComponent  "FETD"
       SrcTerminal   1
-      Points        [165, 85; 215, 85]
+      Points        [215, 85]
       Branch {
-        DstComponent  "FETD"
-        DstTerminal   1
+        Points        [165, 85]
+        Branch {
+          DstComponent  "R1"
+          DstTerminal   1
+        }
+        Branch {
+          Points        [80, 85]
+          DstComponent  "Vm2"
+          DstTerminal   1
+        }
       }
       Branch {
         DstComponent  "R6"
@@ -1490,6 +1483,13 @@ Plecs {
       SrcTerminal   1
       DstComponent  "Scope5"
       DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V_dc"
+      SrcTerminal   1
+      DstComponent  "R1"
+      DstTerminal   2
     }
   }
 }

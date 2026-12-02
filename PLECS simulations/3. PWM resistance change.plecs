@@ -1,5 +1,5 @@
 Plecs {
-  Name          "Draft PWMnew"
+  Name          "3. PWM resistance change"
   Version       "5.0"
   CircuitModel  "ContStateSpace"
   StartTime     "0.0"
@@ -71,7 +71,7 @@ Plecs {
   InvalidNetlistFunctionEvaluationMsg "1"
   IncompatibleInitialConditionMsg "2"
   Schematic {
-    Location      [1, 30; 852, 974]
+    Location      [1, 24; 852, 861]
     ZoomFactor    1
     SliderPosition [0, 0]
     ShowBrowser   off
@@ -332,7 +332,7 @@ Plecs {
       TimeRange     "0"
       ScrollingMode "1"
       SingleTimeAxis "1"
-      Open          "1"
+      Open          "0"
       Ts            "0"
       SampleLimit   "0"
       XAxisLabel    "Time / s"
@@ -822,29 +822,6 @@ Plecs {
     }
     Connection {
       Type          Wire
-      SrcComponent  "V_dc"
-      SrcTerminal   1
-      Points        [165, 205]
-      Branch {
-        Points        [80, 205]
-        DstComponent  "Vm2"
-        DstTerminal   1
-      }
-      Branch {
-        DstComponent  "R1"
-        DstTerminal   2
-      }
-    }
-    Connection {
-      Type          Wire
-      SrcComponent  "R1"
-      SrcTerminal   1
-      Points        [165, 130]
-      DstComponent  "FETD"
-      DstTerminal   1
-    }
-    Connection {
-      Type          Wire
       SrcComponent  "S1"
       SrcTerminal   1
       DstComponent  "R3"
@@ -857,6 +834,28 @@ Plecs {
       Points        [490, 200]
       DstComponent  "S1"
       DstTerminal   3
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V_dc"
+      SrcTerminal   1
+      DstComponent  "R1"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R1"
+      SrcTerminal   1
+      Points        [165, 130]
+      Branch {
+        DstComponent  "FETD"
+        DstTerminal   1
+      }
+      Branch {
+        Points        [80, 130]
+        DstComponent  "Vm2"
+        DstTerminal   1
+      }
     }
   }
 }

@@ -155,10 +155,10 @@ Plecs {
       Type          Voltmeter
       Name          "Vm2"
       Show          on
-      Position      [450, 250]
-      Direction     up
-      Flipped       off
-      LabelPosition west
+      Position      [495, 210]
+      Direction     down
+      Flipped       on
+      LabelPosition east
     }
     Component {
       Type          Ammeter
@@ -383,7 +383,7 @@ Plecs {
       SrcComponent  "Components/Control/Modulators/Sawtooth PWM"
       Name          "Sawtooth PWM"
       Show          on
-      Position      [465, 110]
+      Position      [455, 110]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -467,7 +467,7 @@ Plecs {
       Type          Product
       Name          "Divide"
       Show          off
-      Position      [415, 110]
+      Position      [400, 110]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -1260,7 +1260,7 @@ Plecs {
             DstTerminal   2
           }
           Branch {
-            Points        [450, 280]
+            Points        [495, 280]
             DstComponent  "Vm2"
             DstTerminal   2
           }
@@ -1316,21 +1316,6 @@ Plecs {
     }
     Connection {
       Type          Wire
-      SrcComponent  "V_dc"
-      SrcTerminal   1
-      Points        [535, 210]
-      Branch {
-        Points        [450, 210]
-        DstComponent  "Vm2"
-        DstTerminal   1
-      }
-      Branch {
-        DstComponent  "R1"
-        DstTerminal   2
-      }
-    }
-    Connection {
-      Type          Wire
       SrcComponent  "R5"
       SrcTerminal   2
       DstComponent  "C1"
@@ -1373,12 +1358,20 @@ Plecs {
     }
     Connection {
       Type          Wire
-      SrcComponent  "R1"
+      SrcComponent  "FETD"
       SrcTerminal   1
-      Points        [535, 90; 585, 90]
+      Points        [585, 90]
       Branch {
-        DstComponent  "FETD"
-        DstTerminal   1
+        Points        [535, 90]
+        Branch {
+          DstComponent  "R1"
+          DstTerminal   1
+        }
+        Branch {
+          Points        [495, 90]
+          DstComponent  "Vm2"
+          DstTerminal   1
+        }
       }
       Branch {
         DstComponent  "R6"
@@ -1489,14 +1482,13 @@ Plecs {
       Type          Signal
       SrcComponent  "Vm2"
       SrcTerminal   3
-      Points        [485, 250]
+      Points        [370, 210]
       Branch {
-        Points        [485, 330]
+        Points        [370, 330]
         DstComponent  "Scope"
         DstTerminal   1
       }
       Branch {
-        Points        [485, 160; 370, 160; 370, 115]
         DstComponent  "Divide"
         DstTerminal   3
       }
@@ -1541,6 +1533,13 @@ Plecs {
       SrcComponent  "Gain"
       SrcTerminal   2
       DstComponent  "Divide"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V_dc"
+      SrcTerminal   1
+      DstComponent  "R1"
       DstTerminal   2
     }
   }
