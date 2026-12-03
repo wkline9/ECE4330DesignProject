@@ -19,6 +19,10 @@ Tj_limit   = 125.0; % 150 °C datasheet Tj,max minus 25 °C project margin
 
 th_results = [];
 
+t_traces  = cell(1, 2);
+hs_traces = cell(1, 2);
+ls_traces = cell(1, 2);
+
 for k = 1:length(Vbat_cases)
     Vbat_val = Vbat_cases(k);
     fprintf('Running PLECS thermal check (%d/2): Vbat = %.1f V, Rload = 9.0 Ohm...\n', k, Vbat_val);
@@ -46,6 +50,10 @@ for k = 1:length(Vbat_cases)
     Tj_HS_sim = Y(end, 6); % Port 6: ThmGHS
     Tj_LS_sim = Y(end, 7); % Port 7: ThmGLS
 
+    t_traces{k}  = t * 1000; % Equivalent time in seconds at Cth = 0.2 J/K (1000x scaling)
+    hs_traces{k} = Y(:, 6);
+    ls_traces{k} = Y(:, 7);
+
     th_results(k).Vbat_V       = Vbat_val;
     th_results(k).Rload_Ohm    = 9.0;
     th_results(k).Method       = "PLECS Thermal Transient (Cth scaled 1000x)";
@@ -61,4 +69,26 @@ disp(T_R6);
 
 csvFile = fullfile(modelDir, 'R6_Thermal_Results.csv');
 writetable(T_R6, csvFile);
+
+% 3. Export Thermal Evolution Figure (replaces PLECS Fig. 3)
+figTh = figure('Position', [100, 100, 650, 420], 'Color', 'w');
+
+subplot(2,1,1);
+plot(t_traces{1}, hs_traces{1}, 'b', 'LineWidth', 1.5);
+ylabel('HS T_j (\circC)');
+title(sprintf('High-Side MOSFET at 21.0 V, 9 \\Omega (Steady T_j = %.2f \\circC, Margin = %.2f \\circC)', ...
+      T_R6.Tj_HS_sim_C(1), T_R6.Margin_HS_C(1)));
+grid on; xlim([0 180]);
+
+subplot(2,1,2);
+plot(t_traces{2}, ls_traces{2}, 'r', 'LineWidth', 1.5);
+xlabel('Equivalent Time at C_{\theta} = 0.2 J/K (s)');
+ylabel('LS T_j (\circC)');
+title(sprintf('Low-Side MOSFET at 29.4 V, 9 \\Omega (Steady T_j = %.2f \\circC, Margin = %.2f \\circC)', ...
+      T_R6.Tj_LS_sim_C(2), T_R6.Margin_LS_C(2)));
+grid on; xlim([0 180]);
+
+exportgraphics(figTh, fullfile(modelDir, 'Fig3_R6_Thermal.pdf'), 'ContentType', 'vector');
+fprintf('Saved thermal figure to: %s\n', fullfile(modelDir, 'Fig3_R6_Thermal.pdf'));
+
 fprintf('Saved R6 CSV to: %s\n', csvFile);
