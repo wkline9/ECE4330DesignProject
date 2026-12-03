@@ -46,6 +46,7 @@ diL_codaca = [0.13, 0.23, 0.35, 0.44];
 Pac_codaca = [0.52e-3, 1.66e-3, 3.90e-3, 6.20e-3]; % Watts
 
 results = [];
+
 idx = 1;
 
 for v_idx = 1:length(Vbat_vec)
@@ -221,6 +222,27 @@ for v_idx = 1:length(Vbat_vec)
         results(idx).Tj_LS_calc_C   = Tj_LS;
         results(idx).T_L_calc_C     = T_L;
         results(idx).Pass_R1_R3     = pass_R1 && pass_R2 && pass_R3;
+
+        % Save 29.4 V / 9 Ohm steady-state waveforms (last 5 cycles = 25 us) for Figs. 5 & 6
+        if abs(Vbat_val - 29.4) < 1e-3 && abs(Rload_val - 9.0) < 1e-3
+            m5 = (t_ss >= (t_ss(end) - 5 * Ts));
+            plt29.t_us   = (t_ss(m5) - t_ss(find(m5, 1, 'first'))) * 1e6;
+            plt29.Vo     = Vo_ss(m5);
+            plt29.iL     = iL_ss(m5);
+            plt29.Vo_vpp = Vo_vpp * 1e3; % mVpp
+            plt29.iL_vpp = iL_vpp;       % App
+            plt29.iL_pk  = iL_max;       % A
+        end
+
+        % Save 24.0 V / 9 Ohm loss components (in mW) for Loss Breakdown bar chart
+        if abs(Vbat_val - 24.0) < 1e-3 && abs(Rload_val - 9.0) < 1e-3
+            P_bat_mW = (Pin_bat_W - Pin_bus_W) * 1e3;
+            P_cap_mW = ((Pin_bus_W - Pout_avg) - P_fet_elec_plecs - (iL_rms^2 * 0.0448)) * 1e3;
+            loss24_mW = [P_tot_HS*1e3, P_tot_LS*1e3, (P_cu_L + P_ac_L)*1e3, ...
+                         P_bat_mW, P_cap_mW, P_gates*1e3];
+            eff24_full = Eff_bat_corr;
+        end
+
         idx = idx + 1;
     end
 end
@@ -239,4 +261,39 @@ fprintf('R3 Inductor Ripple[<= 0.600 App]   : Max measured = %.4f App\n', ...
 
 csvFile = fullfile(modelDir, 'SixPointVerification_Results.csv');
 writetable(T_results, csvFile);
+
+% 7. Export Steady-State Ripple Plot (29.4 V, 9 Ohm - replaces PLECS Figs. 5 & 6)
+figRipple = figure('Position', [100, 100, 650, 420], 'Color', 'w');
+
+subplot(2,1,1);
+plot(plt29.t_us, plt29.Vo, 'b', 'LineWidth', 1.3);
+ylabel('Output Voltage V_o (V)');
+title(sprintf('Steady-State Output Ripple at 29.4 V, 9 \\Omega (\\Delta v_o = %.2f mV_{pp})', plt29.Vo_vpp));
+grid on; xlim([0 25]);
+
+subplot(2,1,2);
+plot(plt29.t_us, plt29.iL, 'Color', [0 0.5 0], 'LineWidth', 1.3);
+xlabel('Time (\mus)');
+ylabel('Inductor Current i_L (A)');
+title(sprintf('Steady-State Inductor Current (\\Delta i_L = %.3f A_{pp}, I_{pk} = %.2f A)', plt29.iL_vpp, plt29.iL_pk));
+grid on; xlim([0 25]);
+
+exportgraphics(figRipple, fullfile(modelDir, 'Fig5_6_SteadyState_29V4_9Ohm.pdf'), 'ContentType', 'vector');
+
+% 8. Export Loss Breakdown Bar Chart (24.0 V, 9 Ohm)
+figLoss = figure('Position', [100, 100, 620, 340], 'Color', 'w');
+cats = categorical({'HS FET', 'LS FET', 'Inductor', 'Battery 50 m\Omega', 'Cap ESR', 'Gate Charge'});
+cats = reordercats(cats, {'HS FET', 'LS FET', 'Inductor', 'Battery 50 m\Omega', 'Cap ESR', 'Gate Charge'});
+
+b = bar(cats, loss24_mW, 0.6, 'FaceColor', [0.2 0.45 0.7]);
+ylabel('Power Loss (mW)');
+title(sprintf('Component Loss Breakdown at 24.0 V, 9 \\Omega (Total = %.1f mW, \\eta = %.2f%%)', ...
+      sum(loss24_mW), eff24_full));
+ylim([0 max(loss24_mW)*1.2]); grid on;
+text(1:numel(loss24_mW), loss24_mW, compose('%.1f', loss24_mW), ...
+     'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 9);
+
+exportgraphics(figLoss, fullfile(modelDir, 'Fig2_LossBreakdown_24V_9Ohm.pdf'), 'ContentType', 'vector');
+fprintf('Saved steady-state ripple and loss breakdown PDFs to: %s\n', modelDir);
+
 fprintf('Saved verification CSV to: %s\n', csvFile);
