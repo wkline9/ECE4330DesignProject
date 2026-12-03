@@ -6,8 +6,8 @@ clear; clc;
 assert(exist('jsonrpc', 'file') == 2, 'Plexim jsonrpc.m not found on MATLAB path.');
 proxy = jsonrpc('http://localhost:1080', 'Timeout', 600);
 
-modelDir  = 'C:\Users\kline\OneDrive\Documents\Plexim\PLECS 5.0 (64 bit)'; % <-- Update if needed
-modelName = '7. PWM resistance change with thermal';
+modelDir  = 'C:\Users\kline\OneDrive\Documents\GitHub\ECE4330DesignProject\PLECS simulations';
+modelName = 'Final E-Bike Buck Converter';
 modelPath = fullfile(modelDir, [modelName, '.plecs']);
 assert(isfile(modelPath), 'PLECS model file not found at: %s', modelPath);
 
