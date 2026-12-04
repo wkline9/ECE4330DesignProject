@@ -115,10 +115,26 @@ Plecs {
     Type          Output
     Index         "11"
   }
+  Terminal {
+    Type          Output
+    Index         "12"
+  }
+  Terminal {
+    Type          Output
+    Index         "13"
+  }
+  Terminal {
+    Type          Output
+    Index         "14"
+  }
+  Terminal {
+    Type          Output
+    Index         "15"
+  }
   Schematic {
     Location      [641, 29; 1279, 708]
-    ZoomFactor    0.763607
-    SliderPosition [98, 0]
+    ZoomFactor    0.667275
+    SliderPosition [129, 32]
     ShowBrowser   off
     BrowserWidth  100
     Component {
@@ -139,7 +155,7 @@ Plecs {
       Type          Inductor
       Name          "L1"
       Show          on
-      Position      [660, 180]
+      Position      [650, 180]
       Direction     left
       Flipped       off
       LabelPosition north
@@ -158,7 +174,7 @@ Plecs {
       Type          Capacitor
       Name          "C1"
       Show          on
-      Position      [760, 250]
+      Position      [760, 280]
       Direction     down
       Flipped       on
       LabelPosition west
@@ -209,7 +225,7 @@ Plecs {
       Type          Ammeter
       Name          "Am1"
       Show          on
-      Position      [740, 180]
+      Position      [725, 180]
       Direction     left
       Flipped       off
       LabelPosition south
@@ -218,7 +234,7 @@ Plecs {
       Type          Ammeter
       Name          "Am2"
       Show          on
-      Position      [785, 180]
+      Position      [800, 180]
       Direction     left
       Flipped       off
       LabelPosition south
@@ -555,7 +571,7 @@ Plecs {
       Type          Resistor
       Name          "R4"
       Show          on
-      Position      [700, 180]
+      Position      [690, 180]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -630,7 +646,7 @@ Plecs {
       }
       Parameter {
         Variable      "v_init"
-        Value         "0"
+        Value         "Vbat"
         Show          off
       }
     }
@@ -638,7 +654,7 @@ Plecs {
       Type          Resistor
       Name          "R6"
       Show          on
-      Position      [435, 150]
+      Position      [435, 120]
       Direction     down
       Flipped       on
       LabelPosition west
@@ -1709,7 +1725,7 @@ Plecs {
       Type          Voltmeter
       Name          "Vm6"
       Show          on
-      Position      [800, 250]
+      Position      [800, 280]
       Direction     up
       Flipped       off
       LabelPosition west
@@ -1718,14 +1734,14 @@ Plecs {
       Type          HeatSink
       Name          "Heat Sink2"
       Show          on
-      Position      [760, 255]
+      Position      [765, 210]
       Direction     right
       Flipped       off
       LabelPosition south
       Frame         [-22, -22; 22, 22]
       Parameter {
         Variable      "Cth"
-        Value         "0"
+        Value         "Cth_val"
         Show          off
       }
       Parameter {
@@ -1748,14 +1764,14 @@ Plecs {
       Type          HeatSink
       Name          "Heat Sink3"
       Show          on
-      Position      [440, 240]
+      Position      [430, 120]
       Direction     right
       Flipped       off
       LabelPosition south
       Frame         [-22, -22; 22, 22]
       Parameter {
         Variable      "Cth"
-        Value         "0"
+        Value         "Cth_val"
         Show          off
       }
       Parameter {
@@ -1778,7 +1794,7 @@ Plecs {
       Type          ThermalResistor
       Name          "Rth2"
       Show          on
-      Position      [505, 195]
+      Position      [550, 195]
       Direction     right
       Flipped       on
       LabelPosition south
@@ -1801,6 +1817,118 @@ Plecs {
         Value         "93.57"
         Show          off
       }
+    }
+    Component {
+      Type          Output
+      Name          "I_Cin"
+      Show          on
+      Position      [995, 900]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Index"
+        Value         "12"
+        Show          on
+      }
+      Parameter {
+        Variable      "Width"
+        Value         "-1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Output
+      Name          "I_Cout"
+      Show          on
+      Position      [995, 940]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Index"
+        Value         "13"
+        Show          on
+      }
+      Parameter {
+        Variable      "Width"
+        Value         "-1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Output
+      Name          "T_Cin"
+      Show          on
+      Position      [995, 980]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Index"
+        Value         "14"
+        Show          on
+      }
+      Parameter {
+        Variable      "Width"
+        Value         "-1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Output
+      Name          "T_Cout"
+      Show          on
+      Position      [995, 1020]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Index"
+        Value         "15"
+        Show          on
+      }
+      Parameter {
+        Variable      "Width"
+        Value         "-1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Ammeter
+      Name          "Am4"
+      Show          on
+      Position      [435, 190]
+      Direction     up
+      Flipped       on
+      LabelPosition west
+    }
+    Component {
+      Type          Ammeter
+      Name          "Am5"
+      Show          on
+      Position      [760, 250]
+      Direction     up
+      Flipped       on
+      LabelPosition west
+    }
+    Component {
+      Type          ThermometerGnd
+      Name          "ThmG2"
+      Show          on
+      Position      [580, 435]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+    }
+    Component {
+      Type          ThermometerGnd
+      Name          "ThmG3"
+      Show          on
+      Position      [930, 390]
+      Direction     up
+      Flipped       off
+      LabelPosition west
     }
     Connection {
       Type          Wire
@@ -1840,21 +1968,20 @@ Plecs {
           }
         }
         Branch {
-          Points        [760, 280]
+          Points        [630, 310; 760, 310]
           Branch {
-            Points        [760, 275]
+            Points        [760, 300]
             Branch {
               DstComponent  "C1"
               DstTerminal   2
             }
             Branch {
-              Points        [800, 275]
               DstComponent  "Vm6"
               DstTerminal   2
             }
           }
           Branch {
-            Points        [820, 280]
+            Points        [820, 310; 820, 280]
             Branch {
               DstComponent  "Rload"
               DstTerminal   2
@@ -2223,7 +2350,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Am2"
       SrcTerminal   3
-      Points        [785, 80; 815, 80]
+      Points        [800, 80; 815, 80]
       Branch {
         DstComponent  "Scope1"
         DstTerminal   2
@@ -2276,7 +2403,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Vm4"
       SrcTerminal   3
-      Points        [785, 250; 785, 765]
+      Points        [790, 250; 790, 765]
       DstComponent  "Vds_LS"
       DstTerminal   1
     }
@@ -2286,8 +2413,8 @@ Plecs {
       SrcTerminal   1
       Points        [435, 220]
       Branch {
-        DstComponent  "R6"
-        DstTerminal   2
+        DstComponent  "Am4"
+        DstTerminal   1
       }
       Branch {
         DstComponent  "Vm5"
@@ -2304,14 +2431,15 @@ Plecs {
     }
     Connection {
       Type          Wire
-      SrcComponent  "R5"
-      SrcTerminal   2
-      Points        [760, 230]
+      SrcComponent  "C1"
+      SrcTerminal   1
+      Points        [760, 270]
       Branch {
-        DstComponent  "C1"
+        DstComponent  "Am5"
         DstTerminal   1
       }
       Branch {
+        Points        [760, 265; 800, 265]
         DstComponent  "Vm6"
         DstTerminal   1
       }
@@ -2320,25 +2448,86 @@ Plecs {
       Type          Signal
       SrcComponent  "Vm6"
       SrcTerminal   3
-      Points        [890, 250; 890, 855]
+      Points        [890, 280; 890, 855]
       DstComponent  "V_Cout"
       DstTerminal   1
     }
     Connection {
-      Type          HeatPipe
-      SrcComponent  "Heat Sink3"
-      SrcTerminal   1
-      Points        [485, 240]
-      DstComponent  "Rth2"
+      Type          Wire
+      SrcComponent  "Am4"
+      SrcTerminal   2
+      DstComponent  "R6"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Am4"
+      SrcTerminal   3
+      Points        [490, 190; 490, 900]
+      DstComponent  "I_Cin"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R5"
+      SrcTerminal   2
+      DstComponent  "Am5"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Am5"
+      SrcTerminal   3
+      Points        [870, 250; 870, 940]
+      DstComponent  "I_Cout"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "ThmG2"
+      SrcTerminal   2
+      Points        [625, 435; 625, 980]
+      DstComponent  "T_Cin"
       DstTerminal   1
     }
     Connection {
       Type          HeatPipe
       SrcComponent  "Heat Sink2"
       SrcTerminal   1
-      Points        [795, 255]
-      DstComponent  "Rth3"
-      DstTerminal   2
+      Points        [795, 210; 795, 230]
+      Branch {
+        DstComponent  "Rth3"
+        DstTerminal   2
+      }
+      Branch {
+        Points        [930, 230]
+        DstComponent  "ThmG3"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "ThmG3"
+      SrcTerminal   2
+      Points        [955, 390; 955, 1020]
+      DstComponent  "T_Cout"
+      DstTerminal   1
+    }
+    Connection {
+      Type          HeatPipe
+      SrcComponent  "Rth2"
+      SrcTerminal   1
+      Points        [495, 195]
+      Branch {
+        Points        [495, 120]
+        DstComponent  "Heat Sink3"
+        DstTerminal   1
+      }
+      Branch {
+        Points        [495, 290; 580, 290]
+        DstComponent  "ThmG2"
+        DstTerminal   1
+      }
     }
   }
   Analysis {
