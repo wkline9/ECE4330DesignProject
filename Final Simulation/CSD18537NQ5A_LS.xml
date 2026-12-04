@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SemiconductorLibrary xmlns="http://www.plexim.com/xml/semiconductors/" version="1.4">
+    <Package class="MOSFET with Diode" vendor="Texas Instruments" partnumber="CSD18537NQ5A LS">
+        <Variables>
+            <Variable>
+                <Name>tr_eff</Name>
+                <Description>Effective turn-on overlap time</Description>
+                <DefaultValue>4e-09</DefaultValue>
+            </Variable>
+            <Variable>
+                <Name>tf_eff</Name>
+                <Description>Effective turn-off overlap time</Description>
+                <DefaultValue>3.2e-09</DefaultValue>
+            </Variable>
+        </Variables>
+        <CustomTables>
+            <Table1D>
+                <Name>kR</Name>
+                <XAxis> 25 50 75 100 125 150</XAxis>
+                <FunctionValues scale="1"> 1 1.17 1.37 1.57 1.77 1.97</FunctionValues>
+            </Table1D>
+            <Table2D>
+                <Name>Vbody</Name>
+                <XAxis> 25 125</XAxis>
+                <YAxis> 0 0.001 0.01 0.1 0.25 0.5 1 2 3 4 5</YAxis>
+                <FunctionValues scale="1">
+                    <YDimension> 0 0</YDimension>
+                    <YDimension> 0.56 0.33</YDimension>
+                    <YDimension> 0.62 0.41</YDimension>
+                    <YDimension> 0.68 0.49</YDimension>
+                    <YDimension> 0.71 0.52</YDimension>
+                    <YDimension> 0.72 0.55</YDimension>
+                    <YDimension> 0.74 0.58</YDimension>
+                    <YDimension> 0.77 0.61</YDimension>
+                    <YDimension> 0.78 0.62</YDimension>
+                    <YDimension> 0.79 0.64</YDimension>
+                    <YDimension> 0.8 0.65</YDimension>
+                </FunctionValues>
+            </Table2D>
+        </CustomTables>
+        <SemiconductorData type="MOSFET with Diode">
+            <TurnOnLoss>
+                <ComputationMethod>Formula only</ComputationMethod>
+                <Formula>0</Formula>
+                <CurrentAxis> 2</CurrentAxis>
+                <VoltageAxis> 29.4</VoltageAxis>
+                <TemperatureAxis> 25</TemperatureAxis>
+                <Energy scale="1e-06">
+                    <Temperature>
+                        <Voltage> 0.35</Voltage>
+                    </Temperature>
+                </Energy>
+            </TurnOnLoss>
+            <TurnOffLoss>
+                <ComputationMethod>Formula only</ComputationMethod>
+                <Formula>0</Formula>
+                <CurrentAxis> 2</CurrentAxis>
+                <VoltageAxis> 29.4</VoltageAxis>
+                <TemperatureAxis> 25</TemperatureAxis>
+                <Energy scale="1e-06">
+                    <Temperature>
+                        <Voltage> 0.65</Voltage>
+                    </Temperature>
+                </Energy>
+            </TurnOffLoss>
+            <ConductionLoss gate="on">
+                <ComputationMethod>Formula only</ComputationMethod>
+                <Formula>0.013*lookup('kR',T)*i</Formula>
+                <CurrentAxis> 0</CurrentAxis>
+                <TemperatureAxis> 25</TemperatureAxis>
+                <VoltageDrop scale="1">
+                    <Temperature> 0</Temperature>
+                </VoltageDrop>
+            </ConductionLoss>
+            <ConductionLoss gate="off">
+                <ComputationMethod>Formula only</ComputationMethod>
+                <Formula>-lookup('Vbody',T,abs(i))</Formula>
+                <CurrentAxis> 0</CurrentAxis>
+                <TemperatureAxis> 25</TemperatureAxis>
+                <VoltageDrop scale="1">
+                    <Temperature> 0</Temperature>
+                </VoltageDrop>
+            </ConductionLoss>
+        </SemiconductorData>
+        <ThermalModel>
+            <Branch type="Foster"/>
+        </ThermalModel>
+        <Comment>
+            <Line></Line>
+        </Comment>
+    </Package>
+</SemiconductorLibrary>
