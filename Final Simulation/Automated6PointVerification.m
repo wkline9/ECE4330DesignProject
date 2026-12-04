@@ -205,7 +205,7 @@ results(idx).Pass_Cap_Irms = pass_Cap_Irms;
         P_fet_elec_plecs = (Irms_HS^2 + Irms_LS^2) * 0.016;
         dP_fet = (P_tot_HS + P_tot_LS) - P_fet_elec_plecs;
         % (2) Hot inductor loss minus 44.8 mOhm DCR already in PLECS
-        dP_ind = (P_cu_L + P_ac_L) - (iL_rms^2 * 0.0448);
+        dP_ind = (P_cu_L + P_ac_L) - (iL_rms^2 * 0.04554);
         % (3) 56 mW gate drive charge (MCU & driver internal Iq excluded per scope)
         Pin_bat_corr_W = Pin_bat_W + dP_fet + dP_ind + P_gates;
         Eff_bat_corr   = (Pout_avg / Pin_bat_corr_W) * 100;
