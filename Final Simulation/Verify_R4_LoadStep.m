@@ -27,12 +27,12 @@ out = proxy.plecs.simulate(modelName, opts);
 % 3. Matrix Dimension Check (1=Vo, 2=iL, 3=Vin, 4=Iin, 5=Io, 6=ThmGHS, 7=ThmGLS)
 t = out.Time(:);
 Y = out.Values;
-if isequal(size(Y), [7, numel(t)])
+% Replace the old 7-column check with:
+if size(Y, 2) == numel(t) && size(Y, 1) >= 15
     Y = Y.';
 end
-assert(isequal(size(Y), [numel(t), 7]), ...
-    'Expected 7 PLECS signals and 1 row per time sample; got [%d x %d].', size(Y,1), size(Y,2));
-
+assert(size(Y, 1) == numel(t) && size(Y, 2) >= 15, ...
+    'Expected at least 15 PLECS signals; got [%d x %d].', size(Y,1), size(Y,2));
 Vo = Y(:, 1);
 iL = Y(:, 2);
 Io = Y(:, 5);
