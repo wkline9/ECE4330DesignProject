@@ -8,7 +8,7 @@ assert(exist('jsonrpc', 'file') == 2, ...
 proxy = jsonrpc('http://localhost:1080', 'Timeout', 300);
 
 % Use unambiguous absolute path to avoid loading duplicate .plecs filenames
-modelDir  = 'C:\Users\kline\OneDrive\Documents\GitHub\ECE4330DesignProject\PLECS simulations';
+modelDir  = 'C:\Users\kline\OneDrive\Documents\GitHub\ECE4330DesignProject\Final Simulation';
 modelName = 'Final E-Bike Buck Converter';
 modelPath = fullfile(modelDir, [modelName, '.plecs']);
 assert(isfile(modelPath), 'PLECS model file not found at: %s', modelPath);
@@ -74,11 +74,12 @@ for v_idx = 1:length(Vbat_vec)
         % Matrix Dimension Check
         t = out.Time(:);
         Y = out.Values;
-        if isequal(size(Y), [7, numel(t)])
-            Y = Y.';
-        end
-        assert(isequal(size(Y), [numel(t), 7]), ...
-            'Expected 7 PLECS signals and 1 row per time sample; got [%d x %d].', size(Y,1), size(Y,2));
+       % Replace the old 7-column check with:
+if size(Y, 2) == numel(t) && size(Y, 1) >= 15
+    Y = Y.';
+end
+assert(size(Y, 1) == numel(t) && size(Y, 2) >= 15, ...
+    'Expected at least 15 PLECS signals; got [%d x %d].', size(Y,1), size(Y,2));
 
         % Build exact-boundary Window 1 [t_b1, t_b2] and Window 2 [t_b2, t_end]
         % by inserting interpolated boundary points into the variable-step grid
@@ -99,6 +100,20 @@ for v_idx = 1:length(Vbat_vec)
         Vin_ss  = Y_ss(:, 3);
         Iin_ss  = Y_ss(:, 4);
         Io_ss   = Y_ss(:, 5);
+
+        % Extract capacitor currents over the settled 20-period window
+        I_Cin_ss  = Y_ss(:, 12);
+        I_Cout_ss = Y_ss(:, 13);
+        
+        I_Cin_rms  = sqrt(trapz(t_ss, I_Cin_ss.^2)  / dt_win);
+        I_Cout_rms = sqrt(trapz(t_ss, I_Cout_ss.^2) / dt_win);
+        
+        pass_Cap_Irms = (I_Cin_rms <= 1.40) && (I_Cout_rms <= 3.70);
+
+% Add these fields when storing results(idx):
+results(idx).I_Cin_rms_A   = I_Cin_rms;
+results(idx).I_Cout_rms_A  = I_Cout_rms;
+results(idx).Pass_Cap_Irms = pass_Cap_Irms;
 
         % Compare two adjacent 20-period windows to verify steady-state settling
         Vo_avg_prev = trapz(t_prev, Vo_prev) / dt_prev;
@@ -263,37 +278,60 @@ csvFile = fullfile(modelDir, 'SixPointVerification_Results.csv');
 writetable(T_results, csvFile);
 
 % 7. Export Steady-State Ripple Plot (29.4 V, 9 Ohm - replaces PLECS Figs. 5 & 6)
-figRipple = figure('Position', [100, 100, 650, 420], 'Color', 'w');
+figSS = figure('Units', 'inches', 'Position', [1, 1, 7.2, 5.2], 'Color', 'w');
+tl = tiledlayout(figSS, 2, 1, 'Padding', 'loose', 'TileSpacing', 'compact');
 
-subplot(2,1,1);
-plot(plt29.t_us, plt29.Vo, 'b', 'LineWidth', 1.3);
-ylabel('Output Voltage V_o (V)');
-title(sprintf('Steady-State Output Ripple at 29.4 V, 9 \\Omega (\\Delta v_o = %.2f mV_{pp})', plt29.Vo_vpp));
-grid on; xlim([0 25]);
+% Panel 1: Output Voltage Ripple
+nexttile(tl);
+plot(plt29.t_us, plt29.Vo, 'b', 'LineWidth', 1.4);
+ylabel('Output Voltage v_o (V)', 'FontSize', 11);
+title(sprintf('Steady-State Output Ripple at 29.4 V, 9 \\Omega (\\Deltav_o = %.2f mV_{pp})', ...
+      plt29.Vo_vpp), 'FontSize', 11);
+grid on;
+xlim([0 25]);
+ylim([min(plt29.Vo) - 0.0004, max(plt29.Vo) + 0.0004]); % Slight vertical headroom
+set(gca, 'FontSize', 10);
 
-subplot(2,1,2);
-plot(plt29.t_us, plt29.iL, 'Color', [0 0.5 0], 'LineWidth', 1.3);
-xlabel('Time (\mus)');
-ylabel('Inductor Current i_L (A)');
-title(sprintf('Steady-State Inductor Current (\\Delta i_L = %.3f A_{pp}, I_{pk} = %.2f A)', plt29.iL_vpp, plt29.iL_pk));
-grid on; xlim([0 25]);
+% Panel 2: Inductor Current Ripple
+nexttile(tl);
+plot(plt29.t_us, plt29.iL, 'Color', [0, 0.5, 0], 'LineWidth', 1.4);
+xlabel('Time (\mus)', 'FontSize', 11);
+ylabel('Inductor Current i_L (A)', 'FontSize', 11);
+title(sprintf('Steady-State Inductor Current (\\Deltai_L = %.3f A_{pp}, I_{pk} = %.2f A)', ...
+      plt29.iL_vpp, plt29.iL_pk), 'FontSize', 11);
+grid on;
+xlim([0 25]);
+set(gca, 'FontSize', 10);
 
-exportgraphics(figRipple, fullfile(modelDir, 'Fig5_6_SteadyState_29V4_9Ohm.pdf'), 'ContentType', 'vector');
+% Export exact canvas size (prevents exportgraphics auto-cropping)
+set(figSS, 'PaperUnits', 'inches', 'PaperSize', [7.2, 5.2], 'PaperPosition', [0, 0, 7.2, 5.2]);
+print(figSS, fullfile(modelDir, 'Fig5_6_SteadyState_29V4_9Ohm.pdf'), '-dpdf', '-vector');
 
 % 8. Export Loss Breakdown Bar Chart (24.0 V, 9 Ohm)
-figLoss = figure('Position', [100, 100, 620, 340], 'Color', 'w');
-cats = categorical({'HS FET', 'LS FET', 'Inductor', 'Battery 50 m\Omega', 'Cap ESR', 'Gate Charge'});
-cats = reordercats(cats, {'HS FET', 'LS FET', 'Inductor', 'Battery 50 m\Omega', 'Cap ESR', 'Gate Charge'});
+figLoss = figure('Units', 'inches', 'Position', [1, 1, 7.0, 4.6], 'Color', 'w');
+ax = axes(figLoss, 'Units', 'normalized', 'Position', [0.12, 0.24, 0.83, 0.65]);
 
-b = bar(cats, loss24_mW, 0.6, 'FaceColor', [0.2 0.45 0.7]);
-ylabel('Power Loss (mW)');
-title(sprintf('Component Loss Breakdown at 24.0 V, 9 \\Omega (Total = %.1f mW, \\eta = %.2f%%)', ...
-      sum(loss24_mW), eff24_full));
-ylim([0 max(loss24_mW)*1.2]); grid on;
-text(1:numel(loss24_mW), loss24_mW, compose('%.1f', loss24_mW), ...
-     'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 9);
+loss_cats = categorical({'HS FET', 'LS FET', 'Inductor', 'Battery 50 m\Omega', 'Cap ESR', 'Gate Charge'});
+loss_cats = reordercats(loss_cats, {'HS FET', 'LS FET', 'Inductor', 'Battery 50 m\Omega', 'Cap ESR', 'Gate Charge'});
 
-exportgraphics(figLoss, fullfile(modelDir, 'Fig2_LossBreakdown_24V_9Ohm.pdf'), 'ContentType', 'vector');
+b = bar(ax, loss_cats, loss24_mW, 0.55, 'FaceColor', [0.15, 0.45, 0.72]);
+ylabel(ax, 'Power Loss (mW)', 'FontSize', 11);
+title(ax, sprintf('Component Loss Breakdown at 24.0 V, 9 \\Omega (Total = %.1f mW, \\eta = %.2f%%)', ...
+      sum(loss24_mW), eff24_full), 'FontSize', 11);
+grid(ax, 'on');
+ylim(ax, [0, max(loss24_mW) * 1.18]);
+xtickangle(ax, 30); % Slightly shallower angle keeps labels compact
+set(ax, 'FontSize', 10);
+
+% Add numeric labels above each bar
+xtips = b.XEndPoints;
+ytips = b.YEndPoints;
+labels = string(round(loss24_mW, 1));
+text(ax, xtips, ytips, labels, 'HorizontalAlignment', 'center', ...
+     'VerticalAlignment', 'bottom', 'FontSize', 10);
+
+% Export exact canvas size
+set(figLoss, 'PaperUnits', 'inches', 'PaperSize', [7.0, 4.6], 'PaperPosition', [0, 0, 7.0, 4.6]);
+print(figLoss, fullfile(modelDir, 'Fig2_LossBreakdown_24V_9Ohm.pdf'), '-dpdf', '-vector');
 fprintf('Saved steady-state ripple and loss breakdown PDFs to: %s\n', modelDir);
-
 fprintf('Saved verification CSV to: %s\n', csvFile);
