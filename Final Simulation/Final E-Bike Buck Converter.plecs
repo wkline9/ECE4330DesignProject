@@ -99,17 +99,33 @@ Plecs {
     Type          Output
     Index         "7"
   }
+  Terminal {
+    Type          Output
+    Index         "8"
+  }
+  Terminal {
+    Type          Output
+    Index         "9"
+  }
+  Terminal {
+    Type          Output
+    Index         "10"
+  }
+  Terminal {
+    Type          Output
+    Index         "11"
+  }
   Schematic {
-    Location      [0, 23; 1280, 710]
-    ZoomFactor    0.873846
-    SliderPosition [348, 0]
+    Location      [641, 29; 1279, 708]
+    ZoomFactor    0.763607
+    SliderPosition [98, 0]
     ShowBrowser   off
     BrowserWidth  100
     Component {
       Type          DCVoltageSource
       Name          "Vbat"
       Show          on
-      Position      [535, 250]
+      Position      [350, 210]
       Direction     down
       Flipped       on
       LabelPosition east
@@ -184,7 +200,7 @@ Plecs {
       Type          Voltmeter
       Name          "Vm2"
       Show          on
-      Position      [450, 250]
+      Position      [305, 190]
       Direction     up
       Flipped       off
       LabelPosition west
@@ -371,7 +387,7 @@ Plecs {
       Type          MosfetWithDiode
       Name          "FETD"
       Show          on
-      Position      [630, 110]
+      Position      [630, 130]
       Direction     up
       Flipped       off
       LabelPosition east
@@ -412,7 +428,7 @@ Plecs {
       SrcComponent  "Components/Control/Modulators/Sawtooth PWM"
       Name          "Sawtooth PWM"
       Show          on
-      Position      [260, 245]
+      Position      [165, 245]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -462,7 +478,7 @@ Plecs {
       Type          Gain
       Name          "Gain"
       Show          on
-      Position      [160, 240]
+      Position      [50, 240]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -496,7 +512,7 @@ Plecs {
       Type          Product
       Name          "Divide"
       Show          off
-      Position      [210, 245]
+      Position      [115, 245]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -525,7 +541,7 @@ Plecs {
       Type          Resistor
       Name          "Rbat"
       Show          on
-      Position      [535, 170]
+      Position      [350, 150]
       Direction     up
       Flipped       off
       LabelPosition east
@@ -553,7 +569,7 @@ Plecs {
       Type          Resistor
       Name          "R5"
       Show          on
-      Position      [760, 220]
+      Position      [760, 210]
       Direction     up
       Flipped       off
       LabelPosition east
@@ -568,7 +584,7 @@ Plecs {
       SrcComponent  "Components/Control/Sources/Ramp"
       Name          "Ramp"
       Show          on
-      Position      [110, 240]
+      Position      [30, 125]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -603,10 +619,10 @@ Plecs {
       Type          Capacitor
       Name          "C2"
       Show          on
-      Position      [585, 235]
-      Direction     down
-      Flipped       on
-      LabelPosition west
+      Position      [435, 240]
+      Direction     up
+      Flipped       off
+      LabelPosition east
       Parameter {
         Variable      "C"
         Value         "68e-6"
@@ -622,10 +638,10 @@ Plecs {
       Type          Resistor
       Name          "R6"
       Show          on
-      Position      [585, 180]
-      Direction     up
-      Flipped       off
-      LabelPosition east
+      Position      [435, 150]
+      Direction     down
+      Flipped       on
+      LabelPosition west
       Parameter {
         Variable      "R"
         Value         "0.03"
@@ -636,7 +652,7 @@ Plecs {
       Type          HeatSink
       Name          "Heat Sink"
       Show          on
-      Position      [630, 110]
+      Position      [630, 120]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -666,7 +682,7 @@ Plecs {
       Type          ThermalResistor
       Name          "Rth"
       Show          on
-      Position      [700, 110]
+      Position      [705, 120]
       Direction     right
       Flipped       on
       LabelPosition south
@@ -708,7 +724,7 @@ Plecs {
       Type          HeatSink
       Name          "Heat Sink1"
       Show          on
-      Position      [630, 245]
+      Position      [635, 245]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -1127,7 +1143,7 @@ Plecs {
       SrcComponent  "Components/Control/Delays/Turn-on Delay"
       Name          "Turn-on Delay"
       Show          on
-      Position      [330, 225]
+      Position      [235, 225]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -1168,7 +1184,7 @@ Plecs {
       SrcComponent  "Components/Control/Delays/Turn-on Delay"
       Name          "Turn-on Delay1"
       Show          on
-      Position      [385, 290]
+      Position      [385, 315]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -1208,7 +1224,7 @@ Plecs {
       Type          LogicalOperator
       Name          "Logical\nOperator"
       Show          on
-      Position      [320, 290]
+      Position      [320, 315]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -1524,7 +1540,7 @@ Plecs {
       Type          Ammeter
       Name          "Am3"
       Show          on
-      Position      [560, 90]
+      Position      [385, 90]
       Direction     left
       Flipped       off
       LabelPosition south
@@ -1586,52 +1602,274 @@ Plecs {
         Show          off
       }
     }
+    Component {
+      Type          Voltmeter
+      Name          "Vm3"
+      Show          on
+      Position      [475, 150]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+    }
+    Component {
+      Type          Voltmeter
+      Name          "Vm4"
+      Show          on
+      Position      [570, 250]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+    }
+    Component {
+      Type          Output
+      Name          "Vds_HS"
+      Show          on
+      Position      [995, 725]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Index"
+        Value         "8"
+        Show          on
+      }
+      Parameter {
+        Variable      "Width"
+        Value         "-1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Output
+      Name          "Vds_LS"
+      Show          on
+      Position      [995, 765]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Index"
+        Value         "9"
+        Show          on
+      }
+      Parameter {
+        Variable      "Width"
+        Value         "-1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Output
+      Name          "V_Cin"
+      Show          on
+      Position      [995, 810]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Index"
+        Value         "10"
+        Show          on
+      }
+      Parameter {
+        Variable      "Width"
+        Value         "-1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Output
+      Name          "V_Cout"
+      Show          on
+      Position      [995, 855]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Index"
+        Value         "11"
+        Show          on
+      }
+      Parameter {
+        Variable      "Width"
+        Value         "-1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Voltmeter
+      Name          "Vm5"
+      Show          on
+      Position      [385, 240]
+      Direction     down
+      Flipped       on
+      LabelPosition east
+    }
+    Component {
+      Type          Voltmeter
+      Name          "Vm6"
+      Show          on
+      Position      [800, 250]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+    }
+    Component {
+      Type          HeatSink
+      Name          "Heat Sink2"
+      Show          on
+      Position      [760, 255]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-22, -22; 22, 22]
+      Parameter {
+        Variable      "Cth"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "T_init"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "Width"
+        Value         "1"
+        Show          off
+      }
+      Terminal {
+        Type          HeatPort
+        Position      [0, -27]
+        Direction     up
+      }
+    }
+    Component {
+      Type          HeatSink
+      Name          "Heat Sink3"
+      Show          on
+      Position      [440, 240]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-22, -22; 22, 22]
+      Parameter {
+        Variable      "Cth"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "T_init"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "Width"
+        Value         "1"
+        Show          off
+      }
+      Terminal {
+        Type          HeatPort
+        Position      [0, -27]
+        Direction     up
+      }
+    }
+    Component {
+      Type          ThermalResistor
+      Name          "Rth2"
+      Show          on
+      Position      [505, 195]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Parameter {
+        Variable      "Rth"
+        Value         "134.73"
+        Show          off
+      }
+    }
+    Component {
+      Type          ThermalResistor
+      Name          "Rth3"
+      Show          on
+      Position      [775, 320]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Parameter {
+        Variable      "Rth"
+        Value         "93.57"
+        Show          off
+      }
+    }
     Connection {
       Type          Wire
       SrcComponent  "FETD1"
       SrcTerminal   2
-      Points        [630, 280]
+      Points        [630, 270]
       Branch {
-        Points        [585, 280]
-        Branch {
-          Points        [535, 280]
-          Branch {
-            DstComponent  "Vbat"
-            DstTerminal   2
-          }
-          Branch {
-            Points        [450, 280]
-            DstComponent  "Vm2"
-            DstTerminal   2
-          }
-        }
-        Branch {
-          DstComponent  "C2"
-          DstTerminal   2
-        }
+        DstComponent  "Vm4"
+        DstTerminal   2
       }
       Branch {
-        Points        [760, 280]
+        Points        [630, 280]
         Branch {
-          DstComponent  "C1"
-          DstTerminal   2
-        }
-        Branch {
-          Points        [820, 280]
+          Points        [435, 280]
           Branch {
-            DstComponent  "Rload"
-            DstTerminal   2
-          }
-          Branch {
-            Points        [875, 280]
+            Points        [350, 280]
             Branch {
-              Points        [930, 280]
-              DstComponent  "Vm1"
+              DstComponent  "Vbat"
               DstTerminal   2
             }
             Branch {
-              DstComponent  "R3"
+              Points        [305, 280]
+              DstComponent  "Vm2"
               DstTerminal   2
+            }
+          }
+          Branch {
+            Points        [435, 260]
+            Branch {
+              DstComponent  "C2"
+              DstTerminal   2
+            }
+            Branch {
+              DstComponent  "Vm5"
+              DstTerminal   2
+            }
+          }
+        }
+        Branch {
+          Points        [760, 280]
+          Branch {
+            Points        [760, 275]
+            Branch {
+              DstComponent  "C1"
+              DstTerminal   2
+            }
+            Branch {
+              Points        [800, 275]
+              DstComponent  "Vm6"
+              DstTerminal   2
+            }
+          }
+          Branch {
+            Points        [820, 280]
+            Branch {
+              DstComponent  "Rload"
+              DstTerminal   2
+            }
+            Branch {
+              Points        [875, 280]
+              Branch {
+                Points        [930, 280]
+                DstComponent  "Vm1"
+                DstTerminal   2
+              }
+              Branch {
+                DstComponent  "R3"
+                DstTerminal   2
+              }
             }
           }
         }
@@ -1641,6 +1879,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Ramp"
       SrcTerminal   1
+      Points        [50, 165; 20, 165]
       DstComponent  "Gain"
       DstTerminal   1
     }
@@ -1650,13 +1889,6 @@ Plecs {
       SrcTerminal   2
       DstComponent  "Divide"
       DstTerminal   2
-    }
-    Connection {
-      Type          Wire
-      SrcComponent  "R5"
-      SrcTerminal   2
-      DstComponent  "C1"
-      DstTerminal   1
     }
     Connection {
       Type          Wire
@@ -1688,36 +1920,37 @@ Plecs {
     }
     Connection {
       Type          Wire
-      SrcComponent  "C2"
-      SrcTerminal   1
-      DstComponent  "R6"
-      DstTerminal   2
-    }
-    Connection {
-      Type          Wire
       SrcComponent  "FETD"
       SrcTerminal   1
-      Points        [585, 90]
+      Points        [630, 90; 570, 90]
       Branch {
-        DstComponent  "Am3"
-        DstTerminal   2
+        Points        [570, 110; 475, 110]
+        DstComponent  "Vm3"
+        DstTerminal   1
       }
       Branch {
-        DstComponent  "R6"
-        DstTerminal   1
+        Points        [435, 90]
+        Branch {
+          DstComponent  "Am3"
+          DstTerminal   2
+        }
+        Branch {
+          DstComponent  "R6"
+          DstTerminal   1
+        }
       }
     }
     Connection {
       Type          Wire
       SrcComponent  "Rbat"
       SrcTerminal   1
-      Points        [535, 90]
+      Points        [350, 90]
       Branch {
         DstComponent  "Am3"
         DstTerminal   1
       }
       Branch {
-        Points        [450, 90]
+        Points        [305, 90]
         DstComponent  "Vm2"
         DstTerminal   1
       }
@@ -1731,16 +1964,30 @@ Plecs {
     }
     Connection {
       Type          HeatPipe
-      SrcComponent  "Rth"
+      SrcComponent  "Rth1"
       SrcTerminal   2
-      Points        [725, 110; 725, 245]
+      Points        [725, 245]
       Branch {
-        DstComponent  "TconstG"
-        DstTerminal   1
+        Points        [725, 195]
+        Branch {
+          DstComponent  "Rth"
+          DstTerminal   2
+        }
+        Branch {
+          DstComponent  "Rth2"
+          DstTerminal   2
+        }
       }
       Branch {
-        DstComponent  "Rth1"
-        DstTerminal   2
+        Points        [725, 320]
+        Branch {
+          DstComponent  "TconstG"
+          DstTerminal   1
+        }
+        Branch {
+          DstComponent  "Rth3"
+          DstTerminal   1
+        }
       }
     }
     Connection {
@@ -1761,7 +2008,7 @@ Plecs {
       Type          HeatPipe
       SrcComponent  "Rth"
       SrcTerminal   1
-      Points        [675, 110]
+      Points        [675, 120]
       Branch {
         DstComponent  "Heat Sink"
         DstTerminal   1
@@ -1810,23 +2057,36 @@ Plecs {
     }
     Connection {
       Type          Wire
-      SrcComponent  "FETD"
-      SrcTerminal   2
+      SrcComponent  "L1"
+      SrcTerminal   1
       Points        [630, 180]
       Branch {
-        DstComponent  "L1"
-        DstTerminal   1
+        DstComponent  "FETD"
+        DstTerminal   2
       }
       Branch {
-        DstComponent  "FETD1"
-        DstTerminal   1
+        Points        [475, 180]
+        DstComponent  "Vm3"
+        DstTerminal   2
+      }
+      Branch {
+        Points        [630, 205]
+        Branch {
+          DstComponent  "FETD1"
+          DstTerminal   1
+        }
+        Branch {
+          Points        [570, 205]
+          DstComponent  "Vm4"
+          DstTerminal   1
+        }
       }
     }
     Connection {
       Type          Signal
       SrcComponent  "Vm2"
       SrcTerminal   3
-      Points        [485, 250; 485, 330]
+      Points        [420, 190; 420, 330; 485, 330]
       Branch {
         DstComponent  "Scope"
         DstTerminal   1
@@ -1834,7 +2094,7 @@ Plecs {
       Branch {
         Points        [485, 455]
         Branch {
-          Points        [180, 455]
+          Points        [85, 455]
           DstComponent  "Divide"
           DstTerminal   3
         }
@@ -1856,13 +2116,14 @@ Plecs {
       Type          Signal
       SrcComponent  "Sawtooth PWM"
       SrcTerminal   1
-      Points        [290, 245]
+      Points        [195, 245]
       Branch {
+        Points        [195, 315]
         DstComponent  "Logical\nOperator"
         DstTerminal   2
       }
       Branch {
-        Points        [290, 225]
+        Points        [195, 225]
         DstComponent  "Turn-on Delay"
         DstTerminal   1
       }
@@ -1871,7 +2132,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Turn-on Delay1"
       SrcTerminal   2
-      Points        [595, 290]
+      Points        [595, 315]
       DstComponent  "FETD1"
       DstTerminal   3
     }
@@ -1879,7 +2140,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Turn-on Delay"
       SrcTerminal   2
-      Points        [410, 225; 410, 110]
+      Points        [365, 225; 365, 100; 595, 100]
       DstComponent  "FETD"
       DstTerminal   3
     }
@@ -1954,7 +2215,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Am3"
       SrcTerminal   3
-      Points        [765, 75; 765, 560]
+      Points        [770, 75; 770, 560]
       DstComponent  "Iin"
       DstTerminal   1
     }
@@ -2002,6 +2263,82 @@ Plecs {
         DstComponent  "ThmGLS"
         DstTerminal   1
       }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Vm3"
+      SrcTerminal   3
+      Points        [780, 150; 780, 725]
+      DstComponent  "Vds_HS"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Vm4"
+      SrcTerminal   3
+      Points        [785, 250; 785, 765]
+      DstComponent  "Vds_LS"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "C2"
+      SrcTerminal   1
+      Points        [435, 220]
+      Branch {
+        DstComponent  "R6"
+        DstTerminal   2
+      }
+      Branch {
+        DstComponent  "Vm5"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Vm5"
+      SrcTerminal   3
+      Points        [370, 810]
+      DstComponent  "V_Cin"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R5"
+      SrcTerminal   2
+      Points        [760, 230]
+      Branch {
+        DstComponent  "C1"
+        DstTerminal   1
+      }
+      Branch {
+        DstComponent  "Vm6"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Vm6"
+      SrcTerminal   3
+      Points        [890, 250; 890, 855]
+      DstComponent  "V_Cout"
+      DstTerminal   1
+    }
+    Connection {
+      Type          HeatPipe
+      SrcComponent  "Heat Sink3"
+      SrcTerminal   1
+      Points        [485, 240]
+      DstComponent  "Rth2"
+      DstTerminal   1
+    }
+    Connection {
+      Type          HeatPipe
+      SrcComponent  "Heat Sink2"
+      SrcTerminal   1
+      Points        [795, 255]
+      DstComponent  "Rth3"
+      DstTerminal   2
     }
   }
   Analysis {
